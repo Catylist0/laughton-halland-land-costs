@@ -177,14 +177,15 @@ th { color: var(--muted); font-weight: 600; }
     document.getElementById("map").classList.toggle("on-sat", b === "sat");
   }
 
-  let units = [], byId = {}, summary, geoLayer, layerById = {}, selected = null;
+  let units = [], byId = {}, byOrder = {}, fillLayer = null, summary, geoLayer, layerById = {}, selected = null;
   let scenario = "market", basis = "_in", k = 0, colorBy = "type";
 
   Promise.all([fetch("summary.json", NC).then(r => r.json()), fetch("units.json", NC).then(r => r.json()), fetch("units_geom.json", NC).then(r => r.json()),
                fetch("extent.json", NC).then(r => r.json()), fetch("places.json", NC).then(r => r.json()).catch(() => ({})), Promise.resolve(null),
-               fetch("excluded.json", NC).then(r => r.ok ? r.json() : null).catch(() => null)])
-  .then(([s, u, g, fp, pl, rail, ex]) => {
-    summary = s; units = u; units.forEach(x => byId[x.unit_id] = x);
+               fetch("excluded.json", NC).then(r => r.ok ? r.json() : null).catch(() => null),
+               fetch("fill.json", NC).then(r => r.ok ? r.json() : null).catch(() => null)])
+  .then(([s, u, g, fp, pl, rail, ex, fl]) => {
+    summary = s; units = u; units.forEach(x => { byId[x.unit_id] = x; byOrder[x.order] = x; });
     const seg = document.getElementById("scn-seg");
     Object.entries(s.scenarios).forEach(([key, label]) => {
       const b = document.createElement("button"); b.type = "button"; b.textContent = label.split(" (")[0]; b.dataset.key = key; b.title = label;
@@ -225,20 +226,24 @@ th { color: var(--muted); font-weight: 600; }
       });
       wlBox.appendChild(lab);
     });
+    if (fl && ex) {  // fill split in two: the steady developable part, and protected pieces that pulse to transparent
+      map.createPane("pfill"); map.getPane("pfill").style.zIndex = 390; map.getPane("pfill").style.pointerEvents = "none";
+      fillLayer = L.geoJSON(fl, { pane: "pfill", renderer: L.canvas({ pane: "pfill" }), interactive: false, style: f => partStyle(byId[f.properties.unit_id]) }).addTo(map);
+    }
     geoLayer = L.geoJSON(g, {
       style: f => style(byId[f.properties.unit_id]),
       onEachFeature: (f, l) => { layerById[f.properties.unit_id] = l; l.on("click", () => select(f.properties.unit_id)); },
     }).addTo(map);
-    if (ex) {  // protected or unsuitable land inside the parcels, pulsing above the parcel fill
-      map.createPane("excl"); const pane = map.getPane("excl"); pane.style.zIndex = 410; pane.style.pointerEvents = "none";
+    if (fillLayer) {  // protected or unsuitable pieces: the parcel's own fill, fading to transparent and back
+      map.createPane("excl"); const pane = map.getPane("excl"); pane.style.zIndex = 391; pane.style.pointerEvents = "none";
       exLayer = L.geoJSON(ex, { pane: "excl", renderer: L.canvas({ pane: "excl" }), interactive: false, style: exStyle }).addTo(map);
+      let flash = !matchMedia("(prefers-reduced-motion: reduce)").matches;
       const exLab = document.createElement("label");
-      exLab.innerHTML = `<input type="checkbox" checked> <span class="sw" style="background:${EX_COLOR}"></span>Protected / unsuitable`;
-      exLab.querySelector("input").addEventListener("change", e => e.target.checked ? exLayer.addTo(map) : map.removeLayer(exLayer));
+      exLab.innerHTML = `<input type="checkbox"${flash ? " checked" : ""}> <span class="sw" style="background:linear-gradient(90deg, var(--c-land), transparent)"></span>Flash protected / unsuitable`;
+      exLab.querySelector("input").addEventListener("change", e => { flash = e.target.checked; if (!flash) pane.style.opacity = 1; });
       wlBox.insertBefore(exLab, wlBox.children[1] || null);
-      if (matchMedia("(prefers-reduced-motion: reduce)").matches) pane.style.opacity = 0.8;
-      else { const tick = t => { pane.style.opacity = (0.5 - 0.5 * Math.cos(2 * Math.PI * t / 1000)).toFixed(3); requestAnimationFrame(tick); };
-             requestAnimationFrame(tick); }  // one full sine cycle per second
+      const tick = t => { if (flash) pane.style.opacity = (0.5 + 0.5 * Math.cos(2 * Math.PI * t / 1000)).toFixed(3); requestAnimationFrame(tick); };
+      requestAnimationFrame(tick);  // one full sine cycle per second
     }
     if (rail) L.geoJSON(rail, { interactive: false, style: { color: css("--ink"), weight: 2.5, dashArray: "8 6" } }).addTo(map);
     L.circleMarker([s.seed_lonlat[1], s.seed_lonlat[0]], { radius: 7, color: css("--seed"), weight: 3, fillColor: css("--panel"), fillOpacity: 1, interactive: false }).addTo(map)
@@ -258,20 +263,18 @@ th { color: var(--muted); font-weight: 600; }
   function costOf(u) { return +u[`${scenario}_total${basis}`] || 0; }
   function cumHa(order) { let s = 0; for (const u of units) { if (u.order > order) break; s += areaOf(u); } return s; }
 
-  const EX_COLOR = "#ff3b7f";
-  function exStyle(f) {
-    const on = f.properties.o <= k;  // whole title, like the parcel fill; the totals follow the basis
-    return { stroke: false, fillColor: EX_COLOR, fillOpacity: on ? Math.min(1, fillOp + 0.35) : 0 };
-  }
+  // fill only, for the split fill layers; protected pieces cover the whole title, like the parcel fill
+  function partStyle(u) { const st = style(u, true); return { stroke: false, fillColor: st.fillColor, fillOpacity: st.fillOpacity }; }
+  function exStyle(f) { const u = byOrder[f.properties.o]; return u ? partStyle(u) : { stroke: false, fillOpacity: 0 }; }
   const exOf = u => +(basis === "_in" ? u.excluded_in_ha : u.excluded_ha) || 0;
 
-  function style(u) {
+  function style(u, part) {
     const inF = u.order <= k;
     let fill = css(`--c-${TYPE_GROUP[u.unit_type] || "land"}`);
     if (colorBy === "cost") { const v = costOf(u) / Math.max(areaOf(u), 0.01); const qs = [8e3, 2e4, 6e4, 2e5]; const i = qs.findIndex(q => v < q); fill = css(`--q${i < 0 ? 5 : i + 1}`); }
     const sel = selected === u.unit_id;
     return { color: sel ? css("--ink") : (inF ? css("--panel") : css("--muted")), weight: sel ? 3 : (inF ? 0.8 : 0.5),
-             fillColor: fill, fillOpacity: inF ? fillOp : (basemap === "plain" ? 0.06 : 0), opacity: inF || sel ? 1 : (basemap === "plain" ? 0.5 : 0.8) };
+             fillColor: fill, fillOpacity: fillLayer && !part ? 0 : (inF ? fillOp : (basemap === "plain" ? 0.06 : 0)), opacity: inF || sel ? 1 : (basemap === "plain" ? 0.5 : 0.8) };
   }
 
   function refresh() {
@@ -285,6 +288,7 @@ th { color: var(--muted); font-weight: 600; }
       <div class="tile"><div class="k">Homes</div><div class="v">${tot.homes}</div><div class="s">${tot.addr} addresses</div></div>`;
     geoLayer && geoLayer.setStyle(f => style(byId[f.properties.unit_id]));
     exLayer && exLayer.setStyle(exStyle);
+    fillLayer && fillLayer.setStyle(f => partStyle(byId[f.properties.unit_id]));
     chart();
     document.getElementById("extent").value = k;
   }
@@ -350,7 +354,7 @@ th { color: var(--muted); font-weight: 600; }
 
   function method() {
     const s = summary, hp = s.house_prices || {};
-    document.getElementById("method").innerHTML = `Land is priced at existing agricultural use by farmland grade (£${s.rates.alc_3.toLocaleString("en-GB")}/acre for grade 3, £${s.rates.alc_4.toLocaleString("en-GB")}/acre for grade 4 pasture, £${s.rates.woodland.toLocaleString("en-GB")}/acre woodland), from South East 2025–26 benchmarks. Homes are buildings holding an OS address point, priced from ${hp.detached ? hp.detached.n : "local"} Land Registry detached sales within 4 km since 2023 (median ${hp.detached ? money(hp.detached.median) : "–"}), scaled by footprint; semi-detached and terraced medians are used for buildings holding several addresses. Other buildings at £${s.farm_building_per_m2}/m². The three price levels multiply land by 1×, 2× and 4× and homes by 1×, 1.15× and 1.3×. Unregistered units are land with no registered title, split along roads; public highway (${(s.unregistered_highway_ha_excluded ?? 0).toLocaleString("en-GB")} ha) is left out because it is not bought. Each purchase adds stamp duty (non-residential rates; residential rates plus the 5% company surcharge for house plots) and 1.5% fees (minimum £5k). Rough estimates, not valuations. Pink flashing marks protected or unsuitable land (designations, Flood Zone 3, ancient woodland, buildings, water, steep slopes).`;
+    document.getElementById("method").innerHTML = `Land is priced at existing agricultural use by farmland grade (£${s.rates.alc_3.toLocaleString("en-GB")}/acre for grade 3, £${s.rates.alc_4.toLocaleString("en-GB")}/acre for grade 4 pasture, £${s.rates.woodland.toLocaleString("en-GB")}/acre woodland), from South East 2025–26 benchmarks. Homes are buildings holding an OS address point, priced from ${hp.detached ? hp.detached.n : "local"} Land Registry detached sales within 4 km since 2023 (median ${hp.detached ? money(hp.detached.median) : "–"}), scaled by footprint; semi-detached and terraced medians are used for buildings holding several addresses. Other buildings at £${s.farm_building_per_m2}/m². The three price levels multiply land by 1×, 2× and 4× and homes by 1×, 1.15× and 1.3×. Unregistered units are land with no registered title, split along roads; public highway (${(s.unregistered_highway_ha_excluded ?? 0).toLocaleString("en-GB")} ha) is left out because it is not bought. Each purchase adds stamp duty (non-residential rates; residential rates plus the 5% company surcharge for house plots) and 1.5% fees (minimum £5k). Rough estimates, not valuations. Areas that fade in and out are protected or unsuitable land (designations, Flood Zone 3, ancient woodland, buildings, water, steep slopes).`;
   }
 
 
