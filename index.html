@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<meta charset="utf-8">
+<title>Laughton–Halland land costs</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+.leaflet-image-layer,.leaflet-layer,.leaflet-marker-icon,.leaflet-marker-shadow,.leaflet-pane,.leaflet-pane>canvas,.leaflet-pane>svg,.leaflet-tile,.leaflet-tile-container,.leaflet-zoom-box{position:absolute;left:0;top:0}.leaflet-container{overflow:hidden}.leaflet-marker-icon,.leaflet-marker-shadow,.leaflet-tile{-webkit-user-select:none;-moz-user-select:none;user-select:none;-webkit-user-drag:none}.leaflet-tile::selection{background:0 0}.leaflet-safari .leaflet-tile{image-rendering:-webkit-optimize-contrast}.leaflet-safari .leaflet-tile-container{width:1600px;height:1600px;-webkit-transform-origin:0 0}.leaflet-marker-icon,.leaflet-marker-shadow{display:block}.leaflet-container .leaflet-overlay-pane svg{max-width:none!important;max-height:none!important}.leaflet-container .leaflet-marker-pane img,.leaflet-container .leaflet-shadow-pane img,.leaflet-container .leaflet-tile,.leaflet-container .leaflet-tile-pane img,.leaflet-container img.leaflet-image-layer{max-width:none!important;max-height:none!important;width:auto;padding:0}.leaflet-container img.leaflet-tile{mix-blend-mode:plus-lighter}.leaflet-container.leaflet-touch-zoom{-ms-touch-action:pan-x pan-y;touch-action:pan-x pan-y}.leaflet-container.leaflet-touch-drag{-ms-touch-action:pinch-zoom;touch-action:none;touch-action:pinch-zoom}.leaflet-container.leaflet-touch-drag.leaflet-touch-zoom{-ms-touch-action:none;touch-action:none}.leaflet-container{-webkit-tap-highlight-color:transparent}.leaflet-container a{-webkit-tap-highlight-color:rgba(51,181,229,.4)}.leaflet-tile{filter:inherit;visibility:hidden}.leaflet-tile-loaded{visibility:inherit}.leaflet-zoom-box{width:0;height:0;-moz-box-sizing:border-box;box-sizing:border-box;z-index:800}.leaflet-overlay-pane svg{-moz-user-select:none}.leaflet-pane{z-index:400}.leaflet-tile-pane{z-index:200}.leaflet-overlay-pane{z-index:400}.leaflet-shadow-pane{z-index:500}.leaflet-marker-pane{z-index:600}.leaflet-tooltip-pane{z-index:650}.leaflet-popup-pane{z-index:700}.leaflet-map-pane canvas{z-index:100}.leaflet-map-pane svg{z-index:200}.leaflet-vml-shape{width:1px;height:1px}.lvml{behavior:url(#default#VML);display:inline-block;position:absolute}.leaflet-control{position:relative;z-index:800;pointer-events:visiblePainted;pointer-events:auto}.leaflet-bottom,.leaflet-top{position:absolute;z-index:1000;pointer-events:none}.leaflet-top{top:0}.leaflet-right{right:0}.leaflet-bottom{bottom:0}.leaflet-left{left:0}.leaflet-control{float:left;clear:both}.leaflet-right .leaflet-control{float:right}.leaflet-top .leaflet-control{margin-top:10px}.leaflet-bottom .leaflet-control{margin-bottom:10px}.leaflet-left .leaflet-control{margin-left:10px}.leaflet-right .leaflet-control{margin-right:10px}.leaflet-fade-anim .leaflet-popup{opacity:0;-webkit-transition:opacity .2s linear;-moz-transition:opacity .2s linear;transition:opacity .2s linear}.leaflet-fade-anim .leaflet-map-pane .leaflet-popup{opacity:1}.leaflet-zoom-animated{-webkit-transform-origin:0 0;-ms-transform-origin:0 0;transform-origin:0 0}svg.leaflet-zoom-animated{will-change:transform}.leaflet-zoom-anim .leaflet-zoom-animated{-webkit-transition:-webkit-transform .25s cubic-bezier(0,0,.25,1);-moz-transition:-moz-transform .25s cubic-bezier(0,0,.25,1);transition:transform .25s cubic-bezier(0,0,.25,1)}.leaflet-pan-anim .leaflet-tile,.leaflet-zoom-anim .leaflet-tile{-webkit-transition:none;-moz-transition:none;transition:none}.leaflet-zoom-anim .leaflet-zoom-hide{visibility:hidden}.leaflet-interactive{cursor:pointer}.leaflet-grab{cursor:-webkit-grab;cursor:-moz-grab;cursor:grab}.leaflet-crosshair,.leaflet-crosshair .leaflet-interactive{cursor:crosshair}.leaflet-control,.leaflet-popup-pane{cursor:auto}.leaflet-dragging .leaflet-grab,.leaflet-dragging .leaflet-grab .leaflet-interactive,.leaflet-dragging .leaflet-marker-draggable{cursor:move;cursor:-webkit-grabbing;cursor:-moz-grabbing;cursor:grabbing}.leaflet-image-layer,.leaflet-marker-icon,.leaflet-marker-shadow,.leaflet-pane>svg path,.leaflet-tile-container{pointer-events:none}.leaflet-image-layer.leaflet-interactive,.leaflet-marker-icon.leaflet-interactive,.leaflet-pane>svg path.leaflet-interactive,svg.leaflet-image-layer.leaflet-interactive path{pointer-events:visiblePainted;pointer-events:auto}.leaflet-container{background:#ddd;outline-offset:1px}.leaflet-container a{color:#0078a8}.leaflet-zoom-box{border:2px dotted #38f;background:rgba(255,255,255,.5)}.leaflet-container{font-family:"Helvetica Neue",Arial,Helvetica,sans-serif;font-size:12px;font-size:.75rem;line-height:1.5}.leaflet-bar{box-shadow:0 1px 5px rgba(0,0,0,.65);border-radius:4px}.leaflet-bar a{background-color:#fff;border-bottom:1px solid #ccc;width:26px;height:26px;line-height:26px;display:block;text-align:center;text-decoration:none;color:#000}.leaflet-bar a,.leaflet-control-layers-toggle{background-position:50% 50%;background-repeat:no-repeat;display:block}.leaflet-bar a:focus,.leaflet-bar a:hover{background-color:#f4f4f4}.leaflet-bar a:first-child{border-top-left-radius:4px;border-top-right-radius:4px}.leaflet-bar a:last-child{border-bottom-left-radius:4px;border-bottom-right-radius:4px;border-bottom:none}.leaflet-bar a.leaflet-disabled{cursor:default;background-color:#f4f4f4;color:#bbb}.leaflet-touch .leaflet-bar a{width:30px;height:30px;line-height:30px}.leaflet-touch .leaflet-bar a:first-child{border-top-left-radius:2px;border-top-right-radius:2px}.leaflet-touch .leaflet-bar a:last-child{border-bottom-left-radius:2px;border-bottom-right-radius:2px}.leaflet-control-zoom-in,.leaflet-control-zoom-out{font:bold 18px 'Lucida Console',Monaco,monospace;text-indent:1px}.leaflet-touch .leaflet-control-zoom-in,.leaflet-touch .leaflet-control-zoom-out{font-size:22px}.leaflet-control-layers{box-shadow:0 1px 5px rgba(0,0,0,.4);background:#fff;border-radius:5px}.leaflet-control-layers-toggle{background-image:url(images/layers.png);width:36px;height:36px}.leaflet-retina .leaflet-control-layers-toggle{background-image:url(images/layers-2x.png);background-size:26px 26px}.leaflet-touch .leaflet-control-layers-toggle{width:44px;height:44px}.leaflet-control-layers .leaflet-control-layers-list,.leaflet-control-layers-expanded .leaflet-control-layers-toggle{display:none}.leaflet-control-layers-expanded .leaflet-control-layers-list{display:block;position:relative}.leaflet-control-layers-expanded{padding:6px 10px 6px 6px;color:#333;background:#fff}.leaflet-control-layers-scrollbar{overflow-y:scroll;overflow-x:hidden;padding-right:5px}.leaflet-control-layers-selector{margin-top:2px;position:relative;top:1px}.leaflet-control-layers label{display:block;font-size:13px;font-size:1.08333em}.leaflet-control-layers-separator{height:0;border-top:1px solid #ddd;margin:5px -10px 5px -6px}.leaflet-default-icon-path{background-image:url(images/marker-icon.png)}.leaflet-container .leaflet-control-attribution{background:#fff;background:rgba(255,255,255,.8);margin:0}.leaflet-control-attribution,.leaflet-control-scale-line{padding:0 5px;color:#333;line-height:1.4}.leaflet-control-attribution a{text-decoration:none}.leaflet-control-attribution a:focus,.leaflet-control-attribution a:hover{text-decoration:underline}.leaflet-attribution-flag{display:inline!important;vertical-align:baseline!important;width:1em;height:.6669em}.leaflet-left .leaflet-control-scale{margin-left:5px}.leaflet-bottom .leaflet-control-scale{margin-bottom:5px}.leaflet-control-scale-line{border:2px solid #777;border-top:none;line-height:1.1;padding:2px 5px 1px;white-space:nowrap;-moz-box-sizing:border-box;box-sizing:border-box;background:rgba(255,255,255,.8);text-shadow:1px 1px #fff}.leaflet-control-scale-line:not(:first-child){border-top:2px solid #777;border-bottom:none;margin-top:-2px}.leaflet-control-scale-line:not(:first-child):not(:last-child){border-bottom:2px solid #777}.leaflet-touch .leaflet-bar,.leaflet-touch .leaflet-control-attribution,.leaflet-touch .leaflet-control-layers{box-shadow:none}.leaflet-touch .leaflet-bar,.leaflet-touch .leaflet-control-layers{border:2px solid rgba(0,0,0,.2);background-clip:padding-box}.leaflet-popup{position:absolute;text-align:center;margin-bottom:20px}.leaflet-popup-content-wrapper{padding:1px;text-align:left;border-radius:12px}.leaflet-popup-content{margin:13px 24px 13px 20px;line-height:1.3;font-size:13px;font-size:1.08333em;min-height:1px}.leaflet-popup-content p{margin:17px 0;margin:1.3em 0}.leaflet-popup-tip-container{width:40px;height:20px;position:absolute;left:50%;margin-top:-1px;margin-left:-20px;overflow:hidden;pointer-events:none}.leaflet-popup-tip{width:17px;height:17px;padding:1px;margin:-10px auto 0;pointer-events:auto;-webkit-transform:rotate(45deg);-moz-transform:rotate(45deg);-ms-transform:rotate(45deg);transform:rotate(45deg)}.leaflet-popup-content-wrapper,.leaflet-popup-tip{background:#fff;color:#333;box-shadow:0 3px 14px rgba(0,0,0,.4)}.leaflet-container a.leaflet-popup-close-button{position:absolute;top:0;right:0;border:none;text-align:center;width:24px;height:24px;font:16px/24px Tahoma,Verdana,sans-serif;color:#757575;text-decoration:none;background:0 0}.leaflet-container a.leaflet-popup-close-button:focus,.leaflet-container a.leaflet-popup-close-button:hover{color:#585858}.leaflet-popup-scrolled{overflow:auto}.leaflet-oldie .leaflet-popup-content-wrapper{-ms-zoom:1}.leaflet-oldie .leaflet-popup-tip{width:24px;margin:0 auto}.leaflet-oldie .leaflet-control-layers,.leaflet-oldie .leaflet-control-zoom,.leaflet-oldie .leaflet-popup-content-wrapper,.leaflet-oldie .leaflet-popup-tip{border:1px solid #999}.leaflet-div-icon{background:#fff;border:1px solid #666}.leaflet-tooltip{position:absolute;padding:6px;background-color:#fff;border:1px solid #fff;border-radius:3px;color:#222;white-space:nowrap;-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;pointer-events:none;box-shadow:0 1px 3px rgba(0,0,0,.4)}.leaflet-tooltip.leaflet-interactive{cursor:pointer;pointer-events:auto}.leaflet-tooltip-bottom:before,.leaflet-tooltip-left:before,.leaflet-tooltip-right:before,.leaflet-tooltip-top:before{position:absolute;pointer-events:none;border:6px solid transparent;background:0 0;content:""}.leaflet-tooltip-bottom{margin-top:6px}.leaflet-tooltip-top{margin-top:-6px}.leaflet-tooltip-bottom:before,.leaflet-tooltip-top:before{left:50%;margin-left:-6px}.leaflet-tooltip-top:before{bottom:0;margin-bottom:-12px;border-top-color:#fff}.leaflet-tooltip-bottom:before{top:0;margin-top:-12px;margin-left:-6px;border-bottom-color:#fff}.leaflet-tooltip-left{margin-left:-6px}.leaflet-tooltip-right{margin-left:6px}.leaflet-tooltip-left:before,.leaflet-tooltip-right:before{top:50%;margin-top:-6px}.leaflet-tooltip-left:before{right:0;margin-right:-12px;border-left-color:#fff}.leaflet-tooltip-right:before{left:0;margin-left:-12px;border-right-color:#fff}@media print{.leaflet-control{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style>
+<style>
+/* Layout: side panel with the extent slider, totals and parcel details; map fills the rest. */
+:root {
+  --bg: #f2f4f5; --panel: #ffffff; --ink: #141e25; --muted: #56656f; --line: #d8dfe3; --sea: #dfe7ec;
+  --accent: #1c5cab; --accent-soft: #e4eef8;
+  --c-land: #2a78d6; --c-homes: #eb6834; --c-unreg: #1baf7a;
+  --q1: #cde2fb; --q2: #86b6ef; --q3: #3987e5; --q4: #1c5cab; --q5: #0d366b;
+  --seed: #141e25;
+  --font-display: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --font-body: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --font-data: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --bg: #0e161b; --panel: #142028; --ink: #e5ecf0; --muted: #96a7b2; --line: #26343e; --sea: #0b1317;
+    --accent: #86b6ef; --accent-soft: #1a3142; --c-land: #3987e5; --c-homes: #d95926; --c-unreg: #199e70;
+    --q1: #184f95; --q2: #256abf; --q3: #3987e5; --q4: #6da7ec; --q5: #b7d3f6; --seed: #e5ecf0; color-scheme: dark; }
+}
+:root[data-theme="dark"] { --bg: #0e161b; --panel: #142028; --ink: #e5ecf0; --muted: #96a7b2; --line: #26343e; --sea: #0b1317;
+  --accent: #86b6ef; --accent-soft: #1a3142; --c-land: #3987e5; --c-homes: #d95926; --c-unreg: #199e70;
+  --q1: #184f95; --q2: #256abf; --q3: #3987e5; --q4: #6da7ec; --q5: #b7d3f6; --seed: #e5ecf0; color-scheme: dark; }
+html, body { height: 100%; }
+body { background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 14px; line-height: 1.45; }
+.app { display: grid; grid-template-columns: minmax(340px, 430px) 1fr; height: 100%; }
+.panel { background: var(--panel); border-right: 1px solid var(--line); overflow-y: auto; padding-block: 22px 28px;
+  padding-left: max(22px, env(safe-area-inset-left, 0px)); padding-right: 22px; display: flex; flex-direction: column; gap: 26px; min-width: 0; }
+.mapwrap { position: relative; min-width: 0; }
+#map { position: absolute; inset: 0; background: var(--sea); }
+h1 { font-family: var(--font-display); font-weight: 700; font-size: 1.2rem; margin: 0; letter-spacing: -0.01em; text-wrap: balance; }
+h2 { font: 500 0.8rem var(--font-body); color: var(--muted); margin: 0 0 8px; }
+h3 { font-family: var(--font-display); font-weight: 700; font-size: 1rem; margin: 0; }
+.sub { color: var(--muted); margin: 4px 0 0; font-size: 0.85rem; }
+.num { font-family: var(--font-data); font-variant-numeric: tabular-nums; }
+.seg { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+.seg button { font: 500 0.78rem var(--font-body); padding: 5px 6px; border: 0; background: transparent; color: var(--ink); cursor: pointer; }
+.seg button[aria-pressed="true"] { background: var(--accent); color: var(--panel); }
+button:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.stack { display: flex; flex-direction: column; gap: 8px; }
+.row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.btn { font: 500 0.84rem var(--font-body); border: 1px solid var(--line); background: var(--panel); color: var(--ink); border-radius: 6px; padding: 6px 10px; cursor: pointer; }
+.btn:hover { border-color: var(--accent); }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--panel); }
+.btn:disabled { opacity: 0.5; cursor: default; }
+input[type="range"] { width: 100%; accent-color: var(--accent); }
+.tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 18px; }
+.tile { min-width: 0; }
+.tile .k { font-size: 0.78rem; color: var(--muted); }
+.tile .v { font-family: var(--font-data); font-size: 1.15rem; font-weight: 500; font-variant-numeric: tabular-nums; }
+.tile .s { font-size: 0.76rem; color: var(--muted); }
+.legend { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 0.76rem; }
+.legend li { display: flex; align-items: center; gap: 6px; }
+.sw { width: 12px; height: 12px; border-radius: 3px; flex: none; }
+.card { display: flex; flex-direction: column; gap: 10px; }
+.mapctl.card { border: 1px solid var(--line); border-radius: 10px; }
+.method > summary { cursor: pointer; font-size: 0.8rem; color: var(--muted); }
+.method p { margin-top: 8px; }
+.kv { display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; font-size: 0.84rem; margin: 0; }
+.kv dt { color: var(--muted); }
+.kv dd { margin: 0; text-align: right; }
+.hint { color: var(--muted); font-size: 0.82rem; margin: 0; }
+.pill { display: inline-flex; align-items: center; gap: 5px; font-size: 0.76rem; padding: 1px 8px; border-radius: 999px; border: 1px solid var(--line); }
+table { border-collapse: collapse; width: 100%; font-size: 0.8rem; }
+th, td { padding: 4px 6px; border-bottom: 1px solid var(--line); text-align: right; white-space: nowrap; }
+th:first-child, td:first-child { text-align: left; white-space: normal; }
+th { color: var(--muted); font-weight: 600; }
+.chart { position: relative; }
+.chart svg { display: block; width: 100%; height: auto; overflow: visible; }
+.chart .tip { position: absolute; pointer-events: none; background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 4px 8px; font-size: 0.76rem; white-space: nowrap; transform: translate(-50%, -110%); }
+.lbl { background: none; border: 0; }
+.lbl span { position: absolute; transform: translate(-50%, -50%); white-space: nowrap; pointer-events: none; font-family: var(--font-display);
+  font-weight: 600; font-size: 11px; color: var(--ink); text-shadow: 0 0 2px var(--panel), 0 0 3px var(--panel), 0 0 5px var(--panel); }
+.lbl.r0 span { font-weight: 800; font-size: 13px; letter-spacing: 0.04em; text-transform: uppercase; }
+.lbl.r2 span { font-weight: 500; font-size: 10px; color: var(--muted); }
+.leaflet-container { font-family: var(--font-body); background: var(--sea); }
+/* fixed width: legends and layer lists wrap inside it instead of resizing the panel */
+.mapctl { width: min(290px, calc(100vw - 80px)); box-sizing: border-box; }
+.mapopts { display: flex; flex-direction: column; gap: 6px; }
+.mapopts[open] { gap: 6px; }
+.mapopts > summary { cursor: pointer; font-size: 12px; color: var(--muted); }
+.mapopts[open] > * + * { margin-top: 6px; }
+.legend[hidden], .wl[hidden] { display: none; }
+.ln { display: inline-block; width: 16px; height: 0; flex: none; }
+.wl .key { display: flex; align-items: center; gap: 6px; }
+.constraint-img { image-rendering: pixelated; }
+.wl { border: 0; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 3px; font-size: 12px; }
+.wl label { display: flex; align-items: center; gap: 6px; cursor: pointer; }
+.basemap { flex-direction: row; flex-wrap: wrap; gap: 4px 14px; }
+.op { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--muted); }
+.op input { flex: 1; accent-color: var(--ink); }
+#map.on-sat .lbl span { text-shadow: 0 0 3px #000, 0 0 6px #000; color: #fff; }
+.leaflet-control-attribution { background: color-mix(in srgb, var(--panel) 85%, transparent) !important; color: var(--muted) !important; font-size: 10px; }
+.leaflet-bar a { background: var(--panel) !important; color: var(--ink) !important; border-color: var(--line) !important; }
+.loading { position: absolute; z-index: 600; left: 50%; top: 50%; transform: translate(-50%, -50%); background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 10px 14px; color: var(--muted); }
+/* full screen: map only */
+.full .app { grid-template-columns: 1fr; }
+.full .panel, .full .mapctl { display: none; }
+.full .mapwrap { height: 100vh; }
+.fsbtn { font-size: 16px; line-height: 30px; text-align: center; cursor: pointer; }
+@media (max-width: 760px) {
+  .app { grid-template-columns: 1fr; height: auto; }
+  .mapwrap { order: -1; height: 60vh; }
+  .panel { border-right: 0; border-top: 1px solid var(--line); overflow: visible; padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-left: max(16px, env(safe-area-inset-left, 0px)); }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+
+<div class="app">
+  <aside class="panel">
+    <header>
+      <h1>Laughton–Halland land costs</h1>
+      <p class="sub">Land titles ordered outward from a centre point. Drag to include more.</p>
+    </header>
+
+    <section class="stack" aria-label="Area included">
+      <input id="extent" type="range" min="0" max="1" step="1" value="0" aria-label="Parcels included from the centre outward">
+      <span class="hint num" id="extent-read"></span>
+      <div class="seg" role="group" aria-label="Price scenario" id="scn-seg"></div>
+      <div class="seg" role="group" aria-label="Costing basis">
+        <button type="button" id="basis-in" aria-pressed="true">Inside study area</button>
+        <button type="button" id="basis-whole" aria-pressed="false">Whole titles</button>
+      </div>
+    </section>
+
+    <section class="tiles" aria-label="Running totals" id="tiles"></section>
+
+    <section>
+      <h2>Cumulative cost</h2>
+      <div class="chart" id="chart"></div>
+    </section>
+
+    <section>
+      <h2>Parcel details</h2>
+      <div class="card" id="card"><p class="hint">Click a parcel on the map.</p></div>
+    </section>
+
+
+    <details class="method"><summary>How costs are estimated</summary><p class="hint" id="method"></p></details>
+  </aside>
+  <div class="mapwrap">
+    <div id="map" role="region" aria-label="Land cost map"></div>
+    <div class="loading" id="loading">Loading parcels…</div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script>
+(function () {
+  const TYPE_GROUP = { "bare land": "land", "land with buildings": "land", "holding with homes": "homes", "house plot": "homes", "unregistered": "unreg" };
+  const TYPE_LABEL = { land: "Farmland", homes: "With homes", unreg: "Unregistered" };
+  const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+  const esc = s => String(s ?? "").replace(/[<&>"]/g, c => ({ "<": "&lt;", "&": "&amp;", ">": "&gt;", '"': "&quot;" }[c]));
+  const money = n => { n = +n || 0; return n >= 1e6 ? `£${(n / 1e6).toFixed(n >= 1e8 ? 0 : 1)}m` : `£${Math.round(n / 1e3).toLocaleString("en-GB")}k`; };
+  const ha = n => `${(+n).toLocaleString("en-GB", { maximumFractionDigits: (+n) < 10 ? 1 : 0 })} ha`;
+
+  const NC = { cache: "no-cache" };  // always revalidate data files after a republish
+  const map = L.map("map", { zoomSnap: 0.25, preferCanvas: true, minZoom: 9, maxZoom: 18 });
+  map.attributionControl.setPrefix(false);
+  map.attributionControl.addAttribution("Titles: HM Land Registry INSPIRE · Prices: HM Land Registry Price Paid · Contains OS data © Crown copyright 2026 · © OpenStreetMap contributors");
+  map.createPane("labels"); map.getPane("labels").style.zIndex = 650; map.getPane("labels").style.pointerEvents = "none";
+  // Bundled imagery and roads: the artifact host blocks map tiles from outside servers.
+  let basemap = "sat", fillOp = 0.3, constraintLayer = null, satLayers = [], roadLayer = null, exLayer = null;
+  const wideLayers = {};
+  function setBasemap(b) {
+    basemap = b;
+    [...satLayers, constraintLayer].forEach(l => l && map.hasLayer(l) && map.removeLayer(l));
+    if (b === "sat") satLayers.forEach(l => l.addTo(map));
+    if (b === "constraint" && constraintLayer) constraintLayer.addTo(map);
+    const sl = document.getElementById("constraint-legend"); if (sl) sl.hidden = b !== "constraint";
+    document.getElementById("map").classList.toggle("on-sat", b === "sat");
+  }
+
+  let units = [], byId = {}, summary, geoLayer, layerById = {}, selected = null;
+  let scenario = "market", basis = "_in", k = 0, colorBy = "type";
+
+  Promise.all([fetch("summary.json", NC).then(r => r.json()), fetch("units.json", NC).then(r => r.json()), fetch("units_geom.json", NC).then(r => r.json()),
+               fetch("footprint.json", NC).then(r => r.json()), fetch("places.json", NC).then(r => r.json()).catch(() => ({})), Promise.resolve(null),
+               fetch("excluded.json", NC).then(r => r.ok ? r.json() : null).catch(() => null)])
+  .then(([s, u, g, fp, pl, rail, ex]) => {
+    summary = s; units = u; units.forEach(x => byId[x.unit_id] = x);
+    const seg = document.getElementById("scn-seg");
+    Object.entries(s.scenarios).forEach(([key, label]) => {
+      const b = document.createElement("button"); b.type = "button"; b.textContent = label.split(" (")[0]; b.dataset.key = key; b.title = label;
+      b.setAttribute("aria-pressed", key === scenario); b.addEventListener("click", () => { scenario = key; seg.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x.dataset.key === key)); refresh(); });
+      seg.appendChild(b);
+    });
+    const fpl = L.geoJSON(fp, { interactive: false, style: { color: css("--ink"), weight: 2, dashArray: "6 5", fill: false } });
+    map.fitBounds(fpl.getBounds(), { padding: [20, 20] });
+    fpl.addTo(map);
+    if (pl.sat) {
+      map.createPane("sat"); map.getPane("sat").style.zIndex = 150;  // below tilePane (200), so the sharp relief tiles draw on top
+      satLayers = [L.imageOverlay(pl.sat.wide.file, pl.sat.wide.bounds, { interactive: false, pane: "sat" }),
+                   L.imageOverlay(pl.sat.inner.file, pl.sat.inner.bounds, { interactive: false, pane: "sat" })];
+      map.attributionControl.addAttribution(pl.sat.credit);
+      if (pl.relief) {  // sharp 1 m LiDAR relief tinted with the imagery, over the study area
+        satLayers.push(L.tileLayer("relief/{z}/{x}/{y}.jpg", { tileSize: pl.relief.px, zoomOffset: -1, minZoom: 12, maxZoom: 19,
+          minNativeZoom: pl.relief.z + 1, maxNativeZoom: pl.relief.z + 1, bounds: pl.relief.bounds, className: "relief" }));
+        map.attributionControl.addAttribution(pl.relief.credit);
+      }
+    }
+    if (pl.constraint_bounds) { constraintLayer = L.imageOverlay("constraints.png", pl.constraint_bounds, { opacity: 0.9, className: "constraint-img" }); setBasemap(basemap); }
+    const wlBox = document.getElementById("wide-layers");
+    const roadsLab = document.createElement("label"); roadsLab.innerHTML = `<input type="checkbox" checked> <span class="ln" style="border-top:2px solid #f3e6c4"></span>Roads`;
+    wlBox.appendChild(roadsLab);
+    fetch("roads.json", NC).then(r => r.ok ? r.json() : null).then(rj => { if (!rj) return;
+      const W = [3.2, 2.4, 1.6, 0.9], C = ["#ffcf6e", "#f3e6c4", "#f3e6c4", "#d9d4c7"];
+      roadLayer = L.geoJSON(rj, { interactive: false, style: f => ({ color: C[f.properties.k] || "#ccc", weight: W[f.properties.k] || 0.8, opacity: 0.85 }) }).addTo(map);
+      geoLayer && geoLayer.bringToFront();
+      roadsLab.querySelector("input").addEventListener("change", e => e.target.checked ? roadLayer.addTo(map) : map.removeLayer(roadLayer)); });
+    Object.entries(pl.wide_layers || {}).forEach(([key, m]) => {
+      const lab = document.createElement("label"); lab.innerHTML = `<input type="checkbox"> <span class="sw" style="background:${m.color}"></span>${esc(m.label.replace(" National Park", " NP").replace(" National Landscape (AONB)", " AONB"))}`;
+      lab.querySelector("input").addEventListener("change", async e => {
+        if (!wideLayers[key]) { const gj = await fetch(`wide_${key}.json`, NC).then(r => r.json());
+          wideLayers[key] = L.geoJSON(gj, { interactive: false, style: { color: m.color, weight: 2, fillColor: m.color, fillOpacity: 0.18 } }); }
+        e.target.checked ? wideLayers[key].addTo(map) : map.removeLayer(wideLayers[key]);
+        geoLayer && geoLayer.bringToFront();
+      });
+      wlBox.appendChild(lab);
+    });
+    geoLayer = L.geoJSON(g, {
+      style: f => style(byId[f.properties.unit_id]),
+      onEachFeature: (f, l) => { layerById[f.properties.unit_id] = l; l.on("click", () => select(f.properties.unit_id)); },
+    }).addTo(map);
+    if (ex) {  // protected or unsuitable land inside the parcels, pulsing above the parcel fill
+      map.createPane("excl"); const pane = map.getPane("excl"); pane.style.zIndex = 410; pane.style.pointerEvents = "none";
+      exLayer = L.geoJSON(ex, { pane: "excl", renderer: L.canvas({ pane: "excl" }), interactive: false, style: exStyle }).addTo(map);
+      const exLab = document.createElement("label");
+      exLab.innerHTML = `<input type="checkbox" checked> <span class="sw" style="background:${EX_COLOR}"></span>Protected / unsuitable`;
+      exLab.querySelector("input").addEventListener("change", e => e.target.checked ? exLayer.addTo(map) : map.removeLayer(exLayer));
+      wlBox.insertBefore(exLab, wlBox.children[1] || null);
+      if (matchMedia("(prefers-reduced-motion: reduce)").matches) pane.style.opacity = 0.8;
+      else { const tick = t => { pane.style.opacity = (0.5 - 0.5 * Math.cos(2 * Math.PI * t / 1000)).toFixed(3); requestAnimationFrame(tick); };
+             requestAnimationFrame(tick); }  // one full sine cycle per second
+    }
+    if (rail) L.geoJSON(rail, { interactive: false, style: { color: css("--ink"), weight: 2.5, dashArray: "8 6" } }).addTo(map);
+    L.circleMarker([s.seed_lonlat[1], s.seed_lonlat[0]], { radius: 7, color: css("--seed"), weight: 3, fillColor: css("--panel"), fillOpacity: 1, interactive: false }).addTo(map)
+      .bindTooltip("Centre point", { permanent: false });
+    const placeLayer = L.layerGroup().addTo(map);
+    const drawPlaces = () => { placeLayer.clearLayers(); const z = map.getZoom(), b = map.getBounds();
+      (pl.places || []).forEach(([n, r, lat, lon]) => { if ((r === 1 && z < 12.5) || (r === 2 && z < 14) || !b.contains([lat, lon])) return;
+        L.marker([lat, lon], { pane: "labels", interactive: false, icon: L.divIcon({ className: "lbl r" + r, html: `<span>${esc(n)}</span>`, iconSize: [0, 0] }) }).addTo(placeLayer); }); };
+    map.on("moveend zoomend", drawPlaces);
+    const fr = document.getElementById("extent"); fr.max = units.length;
+    k = Math.max(1, units.findIndex(x => cumHa(x.order) >= 1000) + 1); fr.value = k;
+    drawPlaces(); method(); refresh();
+    document.getElementById("loading").hidden = true;
+  }).catch(e => { document.getElementById("loading").textContent = "The parcel data did not load. Reload the page to try again."; console.error(e); });
+
+  function areaOf(u) { return basis === "_in" ? +u.inside_ha : +u.area_ha; }
+  function costOf(u) { return +u[`${scenario}_total${basis}`] || 0; }
+  function cumHa(order) { let s = 0; for (const u of units) { if (u.order > order) break; s += areaOf(u); } return s; }
+
+  const EX_COLOR = "#ff3b7f";
+  function exStyle(f) {
+    const on = f.properties.o <= k;  // whole title, like the parcel fill; the totals follow the basis
+    return { stroke: false, fillColor: EX_COLOR, fillOpacity: on ? Math.min(1, fillOp + 0.35) : 0 };
+  }
+  const exOf = u => +(basis === "_in" ? u.excluded_in_ha : u.excluded_ha) || 0;
+
+  function style(u) {
+    const inF = u.order <= k;
+    let fill = css(`--c-${TYPE_GROUP[u.unit_type] || "land"}`);
+    if (colorBy === "cost") { const v = costOf(u) / Math.max(areaOf(u), 0.01); const qs = [8e3, 2e4, 6e4, 2e5]; const i = qs.findIndex(q => v < q); fill = css(`--q${i < 0 ? 5 : i + 1}`); }
+    const sel = selected === u.unit_id;
+    return { color: sel ? css("--ink") : (inF ? css("--panel") : css("--muted")), weight: sel ? 3 : (inF ? 0.8 : 0.5),
+             fillColor: fill, fillOpacity: inF ? fillOp : (basemap === "plain" ? 0.06 : 0), opacity: inF || sel ? 1 : (basemap === "plain" ? 0.5 : 0.8) };
+  }
+
+  function refresh() {
+    const fr = units.filter(u => u.order <= k);
+    const tot = fr.reduce((a, u) => (a.ha += areaOf(u), a.ex += exOf(u), a.cost += costOf(u), a.addr += +u.addresses, a.homes += +(basis === "_in" ? u.homes_inside : u.homes), a.unreg += u.kind === "unregistered" ? 1 : 0, a), { ha: 0, cost: 0, addr: 0, homes: 0, unreg: 0, ex: 0 });
+    document.getElementById("extent-read").textContent = `${k} of ${units.length} parcels · ${(fr.at(-1) || {}).distance_km ?? 0} km out`;
+    document.getElementById("tiles").innerHTML = `
+      <div class="tile"><div class="k">Land</div><div class="v">${ha(tot.ha)}</div><div class="s">${Math.round(tot.ha * 2.47105).toLocaleString("en-GB")} acres · ${ha(tot.ex)} protected</div></div>
+      <div class="tile"><div class="k">Estimated cost</div><div class="v">${money(tot.cost)}</div><div class="s">${money(tot.cost / Math.max(tot.ha, 1))}/ha incl. tax and fees</div></div>
+      <div class="tile"><div class="k">Titles</div><div class="v">${fr.length - tot.unreg}</div><div class="s">+ ${tot.unreg} unregistered</div></div>
+      <div class="tile"><div class="k">Homes</div><div class="v">${tot.homes}</div><div class="s">${tot.addr} addresses</div></div>`;
+    geoLayer && geoLayer.setStyle(f => style(byId[f.properties.unit_id]));
+    exLayer && exLayer.setStyle(exStyle);
+    chart();
+    document.getElementById("extent").value = k;
+  }
+
+  function chart() {
+    const W = 380, H = 170, m = { l: 44, r: 10, t: 10, b: 26 };
+    let x = 0, y = 0; const pts = [[0, 0]];
+    units.forEach(u => { x += areaOf(u); y += costOf(u); pts.push([x, y]); });
+    const X = v => m.l + v / x * (W - m.l - m.r), Y = v => H - m.b - v / y * (H - m.t - m.b);
+    const ticksY = niceTicks(y), ticksX = niceTicks(x);
+    const path = pts.map((p, i) => `${i ? "L" : "M"}${X(p[0]).toFixed(1)},${Y(p[1]).toFixed(1)}`).join("");
+    const cur = pts[k] || [0, 0];
+    const el = document.getElementById("chart");
+    el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Cumulative estimated cost against cumulative hectares">
+      ${ticksY.map(t => `<line x1="${m.l}" x2="${W - m.r}" y1="${Y(t)}" y2="${Y(t)}" stroke="${css("--line")}" stroke-width="1"/><text x="${m.l - 6}" y="${Y(t) + 3}" text-anchor="end" font-size="10" fill="${css("--muted")}" font-family="IBM Plex Mono, monospace">${money(t)}</text>`).join("")}
+      ${ticksX.map(t => `<text x="${X(t)}" y="${H - 8}" text-anchor="middle" font-size="10" fill="${css("--muted")}" font-family="IBM Plex Mono, monospace">${t.toLocaleString("en-GB")} ha</text>`).join("")}
+      <path d="${path}" fill="none" stroke="${css("--accent")}" stroke-width="2" stroke-linejoin="round"/>
+      <line x1="${X(cur[0])}" x2="${X(cur[0])}" y1="${m.t}" y2="${H - m.b}" stroke="${css("--ink")}" stroke-width="1" stroke-dasharray="3 3"/>
+      <circle cx="${X(cur[0])}" cy="${Y(cur[1])}" r="4.5" fill="${css("--accent")}" stroke="${css("--panel")}" stroke-width="2"/>
+      <rect x="${m.l}" y="${m.t}" width="${W - m.l - m.r}" height="${H - m.t - m.b}" fill="transparent" id="hit"/>
+    </svg><div class="tip" hidden></div>`;
+    const svg = el.querySelector("svg"), tip = el.querySelector(".tip");
+    const at = ev => { const r = svg.getBoundingClientRect(); const sx = (ev.clientX - r.left) / r.width * W; const v = (sx - m.l) / (W - m.l - m.r) * x;
+      let i = pts.findIndex(p => p[0] >= v); if (i < 0) i = pts.length - 1; return { i, r }; };
+    svg.addEventListener("pointermove", ev => { const { i, r } = at(ev); const p = pts[i]; tip.hidden = false;
+      tip.style.left = `${X(p[0]) / W * r.width}px`; tip.style.top = `${Y(p[1]) / H * r.height}px`;
+      tip.innerHTML = `<span class="num">${i} parcels · ${ha(p[0])} · ${money(p[1])}</span>`; });
+    svg.addEventListener("pointerleave", () => tip.hidden = true);
+    svg.addEventListener("click", ev => { k = at(ev).i; refresh(); });
+  }
+  function niceTicks(max) { if (!max) return [0]; const step = Math.pow(10, Math.floor(Math.log10(max / 3))); const s = [1, 2, 5].map(f => f * step).find(f => max / f <= 5) || step * 10;
+    const t = []; for (let v = 0; v <= max * 1.001; v += s) t.push(v); return t; }
+
+  function select(id, zoom) {
+    const prev = selected; selected = id;
+    [prev, id].forEach(x => x && layerById[x] && layerById[x].setStyle(style(byId[x])));
+    if (zoom && layerById[id]) map.fitBounds(layerById[id].getBounds(), { padding: [60, 60], maxZoom: 16 });
+    card(byId[id]);
+  }
+
+  function card(u) {
+    const sc = Object.keys(summary.scenarios);
+    const pct = v => `${(100 * (+v || 0) / Math.max(+u.area_ha, 0.01)).toFixed(0)}%`;
+    document.getElementById("card").innerHTML = `
+      <div><h3>#${u.order} · ${esc(u.unit_type)}</h3><span class="hint">${u.kind === "unregistered" ? "Unregistered land: owner not on the register" : `INSPIRE ID <span class="num">${esc(u.INSPIREID)}</span>`} · ${u.distance_km} km from the centre</span></div>
+      <dl class="kv">
+        <dt>Title area / inside study area</dt><dd class="num">${ha(u.area_ha)} / ${ha(u.inside_ha)}</dd>
+        <dt>Farmland grade 1 · 2 · 3 · 4 · 5</dt><dd class="num">${[1, 2, 3, 4, 5].map(g => pct(u[`alc_${g}_ha`])).join(" · ")}</dd>
+        <dt>Woodland (of which ancient)</dt><dd class="num">${ha(u.woodland_ha)} (${ha(u.ancient_woodland_ha)})</dd>
+        <dt>Water</dt><dd class="num">${ha(u.water_ha)}</dd>
+        <dt>Protected / unsuitable (title / inside)</dt><dd class="num">${ha(+u.excluded_ha || 0)} / ${ha(+u.excluded_in_ha || 0)}</dd>
+        <dt>Buildings · homes · addresses</dt><dd class="num">${u.buildings} · ${u.homes} · ${u.addresses}</dd>
+      </dl>
+      <dl class="kv">
+        <dt>Land at existing-use value</dt><dd class="num">${money(u.land_value)}</dd>
+        <dt>Homes (local sales model)</dt><dd class="num">${money(u.homes_value)}</dd>
+        <dt>Other buildings</dt><dd class="num">${money(u.buildings_value)}</dd>
+        ${sc.map(s => `<dt>${esc(summary.scenarios[s].split(" (")[0])}: price + SDLT + fees</dt><dd class="num">${money(u[`${s}_total`])}${+u.inside_share < 0.98 ? ` <span class="hint">(${money(u[`${s}_total_in`])} inside)</span>` : ""}</dd>`).join("")}
+      </dl>
+      ${+u.check_multi_address ? `<p class="hint"><span class="pill">Check</span> ${u.check_multi_address} building(s) with 5+ addresses: possibly flats, holiday lets or business units, valued as terraced homes.</p>` : ""}`;
+  }
+
+
+  function method() {
+    const s = summary, hp = s.house_prices || {};
+    document.getElementById("method").innerHTML = `Land is priced at existing agricultural use by farmland grade (£${s.rates.alc_3.toLocaleString("en-GB")}/acre for grade 3, £${s.rates.alc_4.toLocaleString("en-GB")}/acre for grade 4 pasture, £${s.rates.woodland.toLocaleString("en-GB")}/acre woodland), from South East 2025–26 benchmarks. Homes are buildings holding an OS address point, priced from ${hp.detached ? hp.detached.n : "local"} Land Registry detached sales within 4 km since 2023 (median ${hp.detached ? money(hp.detached.median) : "–"}), scaled by footprint; semi-detached and terraced medians are used for buildings holding several addresses. Other buildings at £${s.farm_building_per_m2}/m². The three price levels multiply land by 1×, 2× and 4× and homes by 1×, 1.15× and 1.3×. Unregistered units are land with no registered title, split along roads; public highway (${(s.unregistered_highway_ha_excluded ?? 0).toLocaleString("en-GB")} ha) is left out because it is not bought. Each purchase adds stamp duty (non-residential rates; residential rates plus the 5% company surcharge for house plots) and 1.5% fees (minimum £5k). Rough estimates, not valuations. Pink flashing marks protected or unsuitable land (designations, Flood Zone 3, ancient woodland, buildings, water, steep slopes).`;
+  }
+
+
+  const fr = document.getElementById("extent");
+  fr.addEventListener("input", () => { k = +fr.value; refresh(); });  const setBasis = b => { basis = b; document.getElementById("basis-in").setAttribute("aria-pressed", b === "_in"); document.getElementById("basis-whole").setAttribute("aria-pressed", b === ""); refresh(); };
+  document.getElementById("basis-in").addEventListener("click", () => setBasis("_in"));
+  document.getElementById("basis-whole").addEventListener("click", () => setBasis(""));
+
+  // colour-by control on the map
+  const ctl = L.control({ position: "topright" });
+  ctl.onAdd = () => { const d = L.DomUtil.create("div", "card mapctl"); d.style.padding = "8px 10px"; d.style.gap = "6px"; d.style.background = "var(--panel)";
+    d.innerHTML = `<div class="seg" role="group" aria-label="Colour parcels by"><button type="button" data-c="type" aria-pressed="true">Type</button><button type="button" data-c="cost" aria-pressed="false">£/ha</button></div><ul class="legend" id="map-legend"></ul>
+      <details class="mapopts"><summary>Layers</summary>
+      <fieldset class="wl basemap" aria-label="Base map"><label><input type="radio" name="basemap" value="sat" checked> Satellite</label><label><input type="radio" name="basemap" value="constraint"> Constraints</label><label><input type="radio" name="basemap" value="plain"> Plain</label></fieldset>
+      <ul class="legend" id="constraint-legend" hidden>
+        <li><span class="sw" style="background:rgb(22,122,74)"></span>None</li><li><span class="sw" style="background:rgb(110,182,92)"></span>Minor</li>
+        <li><span class="sw" style="background:rgb(232,158,58)"></span>Moderate</li><li><span class="sw" style="background:rgb(200,72,52)"></span>Heavy</li>
+        <li><span class="sw" style="background:rgb(160,158,152)"></span>Protected</li><li><span class="sw" style="background:rgb(74,66,84)"></span>Built-up</li>
+        <li><span class="sw" style="background:rgb(86,146,204)"></span>Water</li><li><span class="sw" style="background:rgb(214,168,64)"></span>Road, rail, river</li></ul>
+      <fieldset class="wl" id="wide-layers" aria-label="Layers"></fieldset>
+      <label class="op">Fill <input type="range" id="fill-op" min="0" max="90" value="30" aria-label="Parcel fill opacity"></label></details>`;
+    L.DomEvent.disableClickPropagation(d);
+    d.querySelectorAll("input[name=basemap]").forEach(r => r.addEventListener("change", () => { setBasemap(r.value); refresh(); }));
+    d.querySelector("#fill-op").addEventListener("input", e => { fillOp = e.target.value / 100; refresh(); });
+    d.querySelectorAll("button[data-c]").forEach(b => b.addEventListener("click", () => { colorBy = b.dataset.c; d.querySelectorAll("button[data-c]").forEach(x => x.setAttribute("aria-pressed", x === b)); mapLegend(); refresh(); }));
+    return d; };
+  ctl.addTo(map);
+  const fs = L.control({ position: "topleft" });
+  fs.onAdd = () => { const d = L.DomUtil.create("div", "leaflet-bar");
+    d.innerHTML = `<a href="#" class="fsbtn" role="button" title="Full screen" aria-label="Full screen" aria-pressed="false">⛶</a>`;
+    const a = d.querySelector("a");
+    const set = on => { document.body.classList.toggle("full", on); a.setAttribute("aria-pressed", on); a.title = on ? "Exit full screen" : "Full screen"; setTimeout(() => map.invalidateSize(), 0); };
+    L.DomEvent.on(a, "click", ev => { L.DomEvent.preventDefault(ev); L.DomEvent.stopPropagation(ev);
+      const on = !document.body.classList.contains("full"); set(on);
+      if (on && document.documentElement.requestFullscreen) document.documentElement.requestFullscreen().catch(() => {});
+      if (!on && document.fullscreenElement) document.exitFullscreen().catch(() => {}); });
+    document.addEventListener("fullscreenchange", () => { if (!document.fullscreenElement) set(false); });
+    document.addEventListener("keydown", e => { if (e.key === "Escape" && document.body.classList.contains("full")) set(false); });
+    return d; };
+  fs.addTo(map);
+  setBasemap("sat");
+  function mapLegend() {
+    const ul = document.getElementById("map-legend"); if (!ul) return;
+    let items = [];
+    if (colorBy === "type") items = Object.entries(TYPE_LABEL).map(([k2, l]) => [`--c-${k2}`, l]);
+    if (colorBy === "cost") items = [["--q1", "<8k"], ["--q2", "8–20k"], ["--q3", "20–60k"], ["--q4", "60–200k"], ["--q5", ">200k"]];
+    ul.innerHTML = items.map(([v, l]) => `<li><span class="sw" style="background:var(${v})"></span>${l}</li>`).join("");
+  }
+  mapLegend();
+})();
+</script>

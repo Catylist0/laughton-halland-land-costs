@@ -1,0 +1,62 @@
+{
+ "footprint_ha": 3357.2,
+ "units": 992,
+ "titles": 879,
+ "unregistered_units": 113,
+ "unregistered_ha": 255.6,
+ "unregistered_highway_ha_excluded": 50.3,
+ "house_prices": {
+  "detached": {
+   "n": 74,
+   "p25": 535000.0,
+   "median": 627500.0,
+   "p75": 800000.0
+  },
+  "semi": {
+   "n": 63,
+   "p25": 352500.0,
+   "median": 410000.0,
+   "p75": 479975.0
+  },
+  "terraced": {
+   "n": 27,
+   "p25": 320000.0,
+   "median": 345000.0,
+   "p75": 372500.0
+  },
+  "flat": {
+   "n": 2,
+   "p25": 350000.0,
+   "median": 470000.0,
+   "p75": 590000.0
+  }
+ },
+ "median_home_footprint_m2": 134,
+ "addresses_total": 1159,
+ "home_buildings_total": 677,
+ "seed_lonlat": [
+  0.11425345673924707,
+  50.916279383095564
+ ],
+ "scenarios": {
+  "market": "Existing-use value",
+  "premium": "Premium (2× land)",
+  "high": "High premium (4× land)"
+ },
+ "rates": {
+  "alc_1": 11000,
+  "alc_2": 11000,
+  "alc_3": 10200,
+  "alc_4": 8400,
+  "alc_5": 7500,
+  "woodland": 6000,
+  "other": 8000
+ },
+ "farm_building_per_m2": 75,
+ "market_total": 759334482,
+ "market_total_in": 551299521,
+ "premium_total": 970670627,
+ "premium_total_in": 698788663,
+ "high_total": 1301187366,
+ "high_total_in": 925908236
+}
