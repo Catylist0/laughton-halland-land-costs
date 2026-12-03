@@ -226,7 +226,7 @@ th { color: var(--muted); font-weight: 600; }
       });
       wlBox.appendChild(lab);
     });
-    if (fl && ex) {  // fill split in two: the steady developable part, and protected pieces that pulse to transparent
+    if (fl && ex) {  // fill split in two: a steady part, and protected pieces that pulse to transparent
       map.createPane("pfill"); map.getPane("pfill").style.zIndex = 390; map.getPane("pfill").style.pointerEvents = "none";
       fillLayer = L.geoJSON(fl, { pane: "pfill", renderer: L.canvas({ pane: "pfill" }), interactive: false, style: f => partStyle(byId[f.properties.unit_id]) }).addTo(map);
     }
