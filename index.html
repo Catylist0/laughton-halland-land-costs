@@ -153,7 +153,7 @@ th { color: var(--muted); font-weight: 600; }
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script>
 (function () {
-  const TYPE_GROUP = { "bare land": "land", "land with buildings": "land", "holding with homes": "homes", "house plot": "homes", "unregistered": "unreg" };
+  const TYPE_GROUP = { "bare land": "land", "land with buildings": "land", "farm with homes": "land", "holding with homes": "homes", "house plot": "homes", "unregistered": "unreg" };
   const TYPE_LABEL = { land: "Farmland", homes: "With homes", unreg: "Unregistered" };
   const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
   const esc = s => String(s ?? "").replace(/[<&>"]/g, c => ({ "<": "&lt;", "&": "&amp;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -177,14 +177,15 @@ th { color: var(--muted); font-weight: 600; }
     document.getElementById("map").classList.toggle("on-sat", b === "sat");
   }
 
-  let units = [], byId = {}, byOrder = {}, fillLayer = null, summary, geoLayer, layerById = {}, selected = null;
+  let units = [], byId = {}, byOrder = {}, fillLayer = null, homeLayer = null, summary, geoLayer, layerById = {}, selected = null;
   let scenario = "market", basis = "_in", k = 0, colorBy = "type";
 
   Promise.all([fetch("summary.json", NC).then(r => r.json()), fetch("units.json", NC).then(r => r.json()), fetch("units_geom.json", NC).then(r => r.json()),
                fetch("extent.json", NC).then(r => r.json()), fetch("places.json", NC).then(r => r.json()).catch(() => ({})), Promise.resolve(null),
                fetch("excluded.json", NC).then(r => r.ok ? r.json() : null).catch(() => null),
-               fetch("fill.json", NC).then(r => r.ok ? r.json() : null).catch(() => null)])
-  .then(([s, u, g, fp, pl, rail, ex, fl]) => {
+               fetch("fill.json", NC).then(r => r.ok ? r.json() : null).catch(() => null),
+               fetch("homes.json", NC).then(r => r.ok ? r.json() : null).catch(() => null)])
+  .then(([s, u, g, fp, pl, rail, ex, fl, hm]) => {
     summary = s; units = u; units.forEach(x => { byId[x.unit_id] = x; byOrder[x.order] = x; });
     const seg = document.getElementById("scn-seg");
     Object.entries(s.scenarios).forEach(([key, label]) => {
@@ -245,6 +246,11 @@ th { color: var(--muted); font-weight: 600; }
       const tick = t => { if (flash) pane.style.opacity = (0.5 + 0.5 * Math.cos(2 * Math.PI * t / 1000)).toFixed(3); requestAnimationFrame(tick); };
       requestAnimationFrame(tick);  // one full sine cycle per second
     }
+    if (hm) {  // a dot per addressed building, so farmhouses show on land coloured as farmland
+      homeLayer = L.geoJSON(hm, { interactive: false, pointToLayer: (f, ll) => L.circleMarker(ll, { radius: 3 }), style: homeStyle });
+      const showHomes = () => map.getZoom() >= 13 ? homeLayer.addTo(map) : map.removeLayer(homeLayer);
+      map.on("zoomend", showHomes); showHomes();
+    }
     if (rail) L.geoJSON(rail, { interactive: false, style: { color: css("--ink"), weight: 2.5, dashArray: "8 6" } }).addTo(map);
     L.circleMarker([s.seed_lonlat[1], s.seed_lonlat[0]], { radius: 7, color: css("--seed"), weight: 3, fillColor: css("--panel"), fillOpacity: 1, interactive: false }).addTo(map)
       .bindTooltip("Centre point", { permanent: false });
@@ -268,6 +274,11 @@ th { color: var(--muted); font-weight: 600; }
   function exStyle(f) { const u = byOrder[f.properties.o]; return u ? partStyle(u) : { stroke: false, fillOpacity: 0 }; }
   const exOf = u => +(basis === "_in" ? u.excluded_in_ha : u.excluded_ha) || 0;
 
+  function homeStyle(f) {
+    const u = byId[f.properties.unit_id], on = u && u.order <= k;
+    return { color: "#fff", weight: 1, fillColor: css("--c-homes"), fillOpacity: on ? 1 : 0, opacity: on ? 0.9 : 0 };
+  }
+
   function style(u, part) {
     const inF = u.order <= k;
     let fill = css(`--c-${TYPE_GROUP[u.unit_type] || "land"}`);
@@ -289,6 +300,7 @@ th { color: var(--muted); font-weight: 600; }
     geoLayer && geoLayer.setStyle(f => style(byId[f.properties.unit_id]));
     exLayer && exLayer.setStyle(exStyle);
     fillLayer && fillLayer.setStyle(f => partStyle(byId[f.properties.unit_id]));
+    homeLayer && homeLayer.setStyle(homeStyle);
     chart();
     document.getElementById("extent").value = k;
   }
@@ -354,7 +366,7 @@ th { color: var(--muted); font-weight: 600; }
 
   function method() {
     const s = summary, hp = s.house_prices || {};
-    document.getElementById("method").innerHTML = `Land is priced at existing agricultural use by farmland grade (£${s.rates.alc_3.toLocaleString("en-GB")}/acre for grade 3, £${s.rates.alc_4.toLocaleString("en-GB")}/acre for grade 4 pasture, £${s.rates.woodland.toLocaleString("en-GB")}/acre woodland), from South East 2025–26 benchmarks. Homes are buildings holding an OS address point, priced from ${hp.detached ? hp.detached.n : "local"} Land Registry detached sales within 4 km since 2023 (median ${hp.detached ? money(hp.detached.median) : "–"}), scaled by footprint; semi-detached and terraced medians are used for buildings holding several addresses. Other buildings at £${s.farm_building_per_m2}/m². The three price levels multiply land by 1×, 2× and 4× and homes by 1×, 1.15× and 1.3×. Unregistered units are land with no registered title, split along roads; public highway (${(s.unregistered_highway_ha_excluded ?? 0).toLocaleString("en-GB")} ha) is left out because it is not bought. Each purchase adds stamp duty (non-residential rates; residential rates plus the 5% company surcharge for house plots) and 1.5% fees (minimum £5k). Rough estimates, not valuations. Areas that fade in and out are protected or unsuitable land (designations, Flood Zone 3, ancient woodland, buildings, water, steep slopes).`;
+    document.getElementById("method").innerHTML = `Land is priced at existing agricultural use by farmland grade (£${s.rates.alc_3.toLocaleString("en-GB")}/acre for grade 3, £${s.rates.alc_4.toLocaleString("en-GB")}/acre for grade 4 pasture, £${s.rates.woodland.toLocaleString("en-GB")}/acre woodland), from South East 2025–26 benchmarks. Homes are buildings holding an OS address point, priced from ${hp.detached ? hp.detached.n : "local"} Land Registry detached sales within 4 km since 2023 (median ${hp.detached ? money(hp.detached.median) : "–"}), scaled by footprint; semi-detached and terraced medians are used for buildings holding several addresses. Other buildings at £${s.farm_building_per_m2}/m². Titles with homes count as farmland when the land is worth more than the homes or the title is ${s.farm_min_ha} ha or more; on those, a single-address building is priced as a house for at most ${s.farm_house_max_m2} m² of its outline and the rest as farm building, because OS outlines often merge a farmhouse with its barns. Address points are not filtered by use (the open address data carries no class), so a farm office or business unit with an address is valued as a home. The three price levels multiply land by 1×, 2× and 4× and homes by 1×, 1.15× and 1.3×. Unregistered units are land with no registered title, split along roads; public highway (${(s.unregistered_highway_ha_excluded ?? 0).toLocaleString("en-GB")} ha) is left out because it is not bought. Each purchase adds stamp duty (non-residential rates; residential rates plus the 5% company surcharge for house plots) and 1.5% fees (minimum £5k). Rough estimates, not valuations. Areas that fade in and out are protected or unsuitable land (designations, Flood Zone 3, ancient woodland, buildings, water, steep slopes).`;
   }
 
 
@@ -401,7 +413,8 @@ th { color: var(--muted); font-weight: 600; }
     let items = [];
     if (colorBy === "type") items = Object.entries(TYPE_LABEL).map(([k2, l]) => [`--c-${k2}`, l]);
     if (colorBy === "cost") items = [["--q1", "<8k"], ["--q2", "8–20k"], ["--q3", "20–60k"], ["--q4", "60–200k"], ["--q5", ">200k"]];
-    ul.innerHTML = items.map(([v, l]) => `<li><span class="sw" style="background:var(${v})"></span>${l}</li>`).join("");
+    ul.innerHTML = items.map(([v, l]) => `<li><span class="sw" style="background:var(${v})"></span>${l}</li>`).join("")
+      + `<li><span class="sw" style="background:var(--c-homes);border-radius:50%;width:8px;height:8px;border:1px solid #fff"></span>Home</li>`;
   }
   mapLegend();
 })();

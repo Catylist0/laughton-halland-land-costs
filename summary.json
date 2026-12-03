@@ -53,10 +53,12 @@
   "other": 8000
  },
  "farm_building_per_m2": 75,
- "market_total": 759334482,
- "market_total_in": 551299521,
- "premium_total": 970670627,
- "premium_total_in": 698788663,
- "high_total": 1301187366,
- "high_total_in": 925908236
+ "farm_min_ha": 5,
+ "farm_house_max_m2": 200,
+ "market_total": 746672815,
+ "market_total_in": 541948301,
+ "premium_total": 956038931,
+ "premium_total_in": 687982730,
+ "high_total": 1284680010,
+ "high_total_in": 913716962
 }
