@@ -27,7 +27,7 @@
 :root[data-theme="dark"] { --bg: #0e161b; --panel: #142028; --ink: #e5ecf0; --muted: #96a7b2; --line: #26343e; --sea: #0b1317;
   --accent: #86b6ef; --accent-soft: #1a3142; --c-land: #3987e5; --c-homes: #d95926; --c-unreg: #199e70;
   --q1: #184f95; --q2: #256abf; --q3: #3987e5; --q4: #6da7ec; --q5: #b7d3f6; --seed: #e5ecf0; color-scheme: dark; }
-html, body { height: 100%; }
+html, body { height: 100%; margin: 0; }  /* no default body margin: it made the full-height page scroll */
 body { background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 14px; line-height: 1.45; }
 .app { display: grid; grid-template-columns: minmax(340px, 430px) 1fr; height: 100%; }
 .panel { background: var(--panel); border-right: 1px solid var(--line); overflow-y: auto; padding-block: 22px 28px;
@@ -181,7 +181,7 @@ th { color: var(--muted); font-weight: 600; }
   let scenario = "market", basis = "_in", k = 0, colorBy = "type";
 
   Promise.all([fetch("summary.json", NC).then(r => r.json()), fetch("units.json", NC).then(r => r.json()), fetch("units_geom.json", NC).then(r => r.json()),
-               fetch("footprint.json", NC).then(r => r.json()), fetch("places.json", NC).then(r => r.json()).catch(() => ({})), Promise.resolve(null),
+               fetch("extent.json", NC).then(r => r.json()), fetch("places.json", NC).then(r => r.json()).catch(() => ({})), Promise.resolve(null),
                fetch("excluded.json", NC).then(r => r.ok ? r.json() : null).catch(() => null)])
   .then(([s, u, g, fp, pl, rail, ex]) => {
     summary = s; units = u; units.forEach(x => byId[x.unit_id] = x);
@@ -191,6 +191,7 @@ th { color: var(--muted); font-weight: 600; }
       b.setAttribute("aria-pressed", key === scenario); b.addEventListener("click", () => { scenario = key; seg.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x.dataset.key === key)); refresh(); });
       seg.appendChild(b);
     });
+    // outer boundary of every parcel shown, gaps between titles filled in
     const fpl = L.geoJSON(fp, { interactive: false, style: { color: css("--ink"), weight: 2, dashArray: "6 5", fill: false } });
     map.fitBounds(fpl.getBounds(), { padding: [20, 20] });
     fpl.addTo(map);
